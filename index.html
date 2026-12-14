@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Opening in Steam</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #1b2838;
+         color: #c7d5e0; font: 16px/1.5 "Segoe UI", system-ui, sans-serif; text-align: center; }
+  a { color: #66c0f4; }
+  p { margin: 0.4em 1em; }
+</style>
+</head>
+<body>
+<main>
+  <p id="msg">Opening the store page in Steam…</p>
+  <p><a id="web" href="https://store.steampowered.com/">Open it in the browser instead</a></p>
+</main>
+<script>
+  // Email apps drop steam:// links, so emails link here and this page hands off
+  // to the Steam client: /?app=<Steam app id>.
+  const app = (new URLSearchParams(location.search).get("app") || "").replace(/\D/g, "");
+  const web = app ? `https://store.steampowered.com/app/${app}/` : "https://store.steampowered.com/";
+  document.getElementById("web").href = web;
+  const phone = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  if (!app || phone) {
+    location.replace(web);  // no desktop Steam client to open
+  } else {
+    location.href = `steam://store/${app}`;
+    document.getElementById("msg").textContent =
+      "Opening the store page in Steam. If your browser asks, allow it to open Steam.";
+  }
+</script>
+</body>
+</html>
