@@ -30,6 +30,11 @@
     location.href = `steam://store/${app}`;
     document.getElementById("msg").textContent =
       "Opening the store page in Steam. If your browser asks, allow it to open Steam.";
+    // Close this tab once Steam comes to the front and takes the focus, so an
+    // email link leaves no empty tab behind. Browsers let a page close its own
+    // tab when another app (the email app) opened it. If Steam doesn't come
+    // up, the tab stays, with the link to the web store page.
+    addEventListener("blur", () => close(), { once: true });
   }
 </script>
 </body>
